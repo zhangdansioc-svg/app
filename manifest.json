@@ -1,0 +1,19 @@
+{
+  "name": "家宠积分",
+  "short_name": "家宠积分",
+  "description": "专为家庭打造的萌宠养成与好习惯积分激励应用，支持多设备同步与家长PIN锁。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF2",
+  "theme_color": "#FF8C42",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

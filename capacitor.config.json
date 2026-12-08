@@ -1,0 +1,15 @@
+{
+  "appId": "com.familypet.points",
+  "appName": "家宠积分",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#F5F6FA",
+      "overlaysWebView": false
+    }
+  }
+}

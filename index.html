@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>家宠积分 - 亲子萌宠养成与好习惯奖励</title>
+  <meta name="theme-color" content="#FF8C42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="家宠积分" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" class="fx-canvas"></canvas>
+
+  <div id="app" class="app-shell">
+    <!-- Translucent Top Header -->
+    <header class="top-bar">
+      <div class="kid-switcher" id="kidSwitcher"></div>
+      <div class="top-actions">
+        <button type="button" class="sync-pill" id="syncPillBtn" title="多设备云同步设置">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">本地</span>
+        </button>
+        <button type="button" class="mode-btn" id="modeToggleBtn">
+          <span id="modeIcon">🔐</span>
+          <span id="modeText">家长模式</span>
+          <span class="pending-badge hidden" id="pendingBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="mainContent"></main>
+
+    <!-- Floating Frosted-Glass 5-Tab iOS Dock -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button type="button" class="nav-item active" data-tab="pet">
+        <span class="nav-icon">🐾</span>
+        <span class="nav-label">乐园</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tasks">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">打卡</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="dex">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">图鉴</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="shop">
+        <span class="nav-icon">🎁</span>
+        <span class="nav-label">心愿</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="history">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+  <input type="file" id="artPackInput" accept="application/json,.json" class="hidden" />
+  <input type="file" id="petImgUploadInput" accept="image/*" class="hidden" />
+
+  <script src="./js/imgdb.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/fx.js"></script>
+  <script src="./js/pets.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

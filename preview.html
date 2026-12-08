@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家宠积分 · 12只精绘3D萌宠 × 4阶段进化预览（48张全图鉴）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      background: #F5F6FA;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { margin: 0 0 14px; font-size: 13px; color: #64748B; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #F8FAFC;
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+    .pet-row {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .pet-row.rarity-SSR { border-color: #F59E0B; background: linear-gradient(135deg, #FFFDF5 0%, #FFFBEB 100%); }
+    .pet-row.rarity-SR { border-color: #D8B4FE; background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%); }
+    .pet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pet-name { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #CBD5E1; }
+    .badge-N { background: #F1F5F9; color: #475569; }
+    .badge-R { background: #E0F2FE; color: #0369A1; border-color: #7DD3FC; }
+    .badge-SR { background: #F3E8FF; color: #7E22CE; border-color: #D8B4FE; }
+    .badge-SSR { background: linear-gradient(135deg, #FEF3C7, #FCD34D); color: #92400E; border-color: #F59E0B; }
+    .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+    .stage-box {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+    }
+    .pet-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 190px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+    .pet-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      background: #FFFFFF;
+    }
+    .pet-showcase.stage-3 .pet-frame {
+      box-shadow: 0 0 0 2.5px #FCD34D, 0 10px 24px rgba(245, 158, 11, 0.25);
+    }
+    .pet-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transform: scale(1.09);
+      display: block;
+    }
+    .stage-lv { font-size: 11px; color: #64748B; font-weight: 700; margin-top: 8px; }
+    .stage-title { font-size: 13px; font-weight: 800; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🐾 家宠积分 · 12只精绘3D萌宠 × 4阶段进化图鉴（48张全图鉴）</h1>
+      <p class="sub">覆盖 N 萌宠 / R 奇趣 / SR 梦幻 / SSR 东方神兽四档稀有度，点击下方标签可筛选预览。</p>
+      <div class="filters" id="rarityFilters"></div>
+    </header>
+    <div id="gallery"></div>
+  </div>
+
+  <script src="./js/pets.js"></script>
+  <script>
+    (function () {
+      var Pets = window.PetApp.Pets;
+      var list = Pets.list();
+      var curRarity = 'ALL';
+
+      function renderFilters() {
+        var rarities = [
+          { k: 'ALL', label: '全部 (' + list.length + ')' },
+          { k: 'SSR', label: '👑 SSR 神兽 (3)' },
+          { k: 'SR', label: '✨ SR 梦幻 (3)' },
+          { k: 'R', label: '💎 R 奇趣 (3)' },
+          { k: 'N', label: '🌿 N 萌宠 (3)' }
+        ];
+        document.getElementById('rarityFilters').innerHTML = rarities.map(function (r) {
+          return '<button class="chip' + (curRarity === r.k ? ' active' : '') + '" data-r="' + r.k + '">' + r.label + '</button>';
+        }).join('');
+        document.querySelectorAll('[data-r]').forEach(function (btn) {
+          btn.onclick = function () { curRarity = this.getAttribute('data-r'); render(); };
+        });
+      }
+
+      function render() {
+        renderFilters();
+        var filtered = list.filter(function (p) {
+          return curRarity === 'ALL' || p.rarity === curRarity;
+        });
+        document.getElementById('gallery').innerHTML = filtered.map(function (p) {
+          var r = Pets.getRarity(p.rarity);
+          var stagesHtml = Pets.STAGES.map(function (s, idx) {
+            return (
+              '<div class="stage-box">' +
+                Pets.renderPetVisual(p.id, idx) +
+                '<div class="stage-lv">Lv.' + (idx + 1) + ' ' + s.name + '</div>' +
+                '<div class="stage-title">' + (p.stageTitles[idx] || s.name) + '</div>' +
+              '</div>'
+            );
+          }).join('');
+          return (
+            '<div class="pet-row rarity-' + p.rarity + '">' +
+              '<div class="pet-head">' +
+                '<div class="pet-name">' +
+                  '<span>' + p.emoji + ' ' + p.name + '</span>' +
+                  '<span class="badge badge-' + p.rarity + '">' + p.rarity + ' · ' + r.label + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="stages">' + stagesHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
