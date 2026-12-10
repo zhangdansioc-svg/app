@@ -62,6 +62,55 @@
     ];
   }
 
+  function createDefaultWheelPrizes() {
+    if (PetApp.Features && typeof PetApp.Features.createDefaultWheelPrizes === 'function') {
+      return PetApp.Features.createDefaultWheelPrizes();
+    }
+    return [
+      { id: 'wp_1', icon: '📚', text: '多听1个故事', color: '#FF8C42' },
+      { id: 'wp_2', icon: '🤗', text: '爸爸抱转3圈', color: '#38BDF8' },
+      { id: 'wp_3', icon: '📺', text: '动画加10分钟', color: '#A855F7' },
+      { id: 'wp_4', icon: '🍓', text: '零食加2颗', color: '#10B981' },
+      { id: 'wp_5', icon: '🎨', text: '自由画画时间', color: '#F43F5E' },
+      { id: 'wp_6', icon: '🍦', text: '小甜点兑现券', color: '#F59E0B' },
+      { id: 'wp_7', icon: '🧹', text: '免做1次小值日', color: '#6366F1' },
+      { id: 'wp_8', icon: '⭐', text: '幸运返还2颗星', color: '#EC4899' }
+    ];
+  }
+
+  function createMemberProfile(opts) {
+    var o = opts || {};
+    var role = o.role || 'kid';
+    return {
+      id: o.id || uid('kid'),
+      name: o.name || '小宝贝',
+      avatarEmoji: o.avatarEmoji || (role === 'dad' ? '👨' : (role === 'mom' ? '👩' : '🐣')),
+      role: role,
+      color: o.color || (role === 'dad' ? '#4A9EFF' : (role === 'mom' ? '#EC4899' : '#FF8C42')),
+      petId: o.petId || (role === 'dad' ? 'shiba' : 'dino'),
+      petNickname: o.petNickname || '',
+      stars: typeof o.stars === 'number' ? Math.max(0, o.stars) : 10,
+      exp: typeof o.exp === 'number' ? Math.max(0, o.exp) : 20,
+      food: typeof o.food === 'number' ? Math.max(0, o.food) : 3,
+      hatched: typeof o.hatched === 'boolean' ? o.hatched : true,
+      streak: typeof o.streak === 'number' ? Math.max(0, o.streak) : 1,
+      lastCheckInDate: o.lastCheckInDate || '',
+      lastFedAt: Number(o.lastFedAt) || Date.now(),
+      themeId: o.themeId || 'default',
+      unlockedThemes: Array.isArray(o.unlockedThemes) && o.unlockedThemes.length ? o.unlockedThemes.slice() : ['default'],
+      collection: Array.isArray(o.collection) ? o.collection.slice() : [],
+      graduates: Array.isArray(o.graduates) ? o.graduates.slice() : [],
+      badges: Array.isArray(o.badges) ? o.badges.slice() : [],
+      focusCount: Math.max(0, Number(o.focusCount) || 0),
+      wheelSpins: Math.max(0, Number(o.wheelSpins) || 0),
+      fedCount: Math.max(0, Number(o.fedCount) || 0),
+      wheelCost: Math.max(1, Number(o.wheelCost) || 3),
+      wheelPrizes: Array.isArray(o.wheelPrizes) && o.wheelPrizes.length >= 2
+        ? o.wheelPrizes.slice()
+        : createDefaultWheelPrizes()
+    };
+  }
+
   function createDefaultState() {
     var tasks = createStarterTasksForMember('kid_1', 'kid').concat(
       createStarterTasksForMember('dad_1', 'dad')
@@ -70,42 +119,29 @@
       createStarterWishesForMember('dad_1', 'dad')
     );
     return {
-      version: 1,
+      version: 2,
       updatedAt: Date.now(),
       parentPin: '1234',
       soundEnabled: true,
+      hapticsEnabled: true,
       activeKidId: 'kid_1',
       kids: [
-        {
+        createMemberProfile({
           id: 'kid_1',
           name: '小宝贝',
           avatarEmoji: '🐣',
           role: 'kid',
           color: '#FF8C42',
-          petId: 'dino',
-          stars: 10,
-          exp: 20,
-          food: 3,
-          hatched: true,
-          streak: 1,
-          lastCheckInDate: '',
-          collection: []
-        },
-        {
+          petId: 'dino'
+        }),
+        createMemberProfile({
           id: 'dad_1',
           name: '爸爸',
           avatarEmoji: '👨',
           role: 'dad',
           color: '#4A9EFF',
-          petId: 'shiba',
-          stars: 10,
-          exp: 20,
-          food: 3,
-          hatched: true,
-          streak: 1,
-          lastCheckInDate: '',
-          collection: []
-        }
+          petId: 'shiba'
+        })
       ],
       customPets: [],
       customPetImages: {},
@@ -143,6 +179,10 @@
       }
       var hatchedVal = typeof k.hatched === 'boolean' ? k.hatched : expVal >= 20;
       var validRoles = { kid: 1, dad: 1, mom: 1, other: 1 };
+      var unlockedThemes = Array.isArray(k.unlockedThemes) && k.unlockedThemes.length
+        ? k.unlockedThemes.slice()
+        : ['default'];
+      if (unlockedThemes.indexOf('default') === -1) unlockedThemes.unshift('default');
       return {
         id: k.id || uid('kid'),
         name: k.name || '小宝贝',
@@ -150,13 +190,26 @@
         role: validRoles[k.role] ? k.role : 'kid',
         color: k.color || '#FF8C42',
         petId: k.petId || 'dino',
+        petNickname: typeof k.petNickname === 'string' ? k.petNickname : '',
         stars: Math.max(0, Number(k.stars) || 0),
         exp: Math.max(0, expVal),
         food: typeof k.food === 'number' ? Math.max(0, k.food) : 3,
         hatched: hatchedVal,
         streak: Math.max(0, Number(k.streak) || 0),
         lastCheckInDate: k.lastCheckInDate || '',
-        collection: col
+        lastFedAt: Number(k.lastFedAt) || Number(s.updatedAt) || Date.now(),
+        themeId: typeof k.themeId === 'string' && k.themeId ? k.themeId : 'default',
+        unlockedThemes: unlockedThemes,
+        collection: col,
+        graduates: Array.isArray(k.graduates) ? k.graduates.slice() : [],
+        badges: Array.isArray(k.badges) ? k.badges.slice() : [],
+        focusCount: Math.max(0, Number(k.focusCount) || 0),
+        wheelSpins: Math.max(0, Number(k.wheelSpins) || 0),
+        fedCount: Math.max(0, Number(k.fedCount) || 0),
+        wheelCost: Math.max(1, Number(k.wheelCost) || 3),
+        wheelPrizes: Array.isArray(k.wheelPrizes) && k.wheelPrizes.length >= 2
+          ? k.wheelPrizes.slice()
+          : createDefaultWheelPrizes()
       };
     });
     var dadMembers = normalizedKids.filter(function (m) { return m.role === 'dad'; });
@@ -195,10 +248,11 @@
       };
     });
     var out = {
-      version: 1,
+      version: 2,
       updatedAt: Number(s.updatedAt) || Date.now(),
       parentPin: typeof s.parentPin === 'string' && /^\d{4}$/.test(s.parentPin) ? s.parentPin : '1234',
       soundEnabled: s.soundEnabled !== false,
+      hapticsEnabled: s.hapticsEnabled !== false,
       activeKidId: s.activeKidId || (normalizedKids[0] ? normalizedKids[0].id : def.activeKidId),
       kids: normalizedKids,
       tasks: normalizedTasks,
@@ -432,6 +486,8 @@
   PetApp.Storage = {
     uid: uid,
     todayStr: todayStr,
+    createDefaultWheelPrizes: createDefaultWheelPrizes,
+    createMemberProfile: createMemberProfile,
     createStarterTasksForMember: createStarterTasksForMember,
     createStarterWishesForMember: createStarterWishesForMember,
     createDefaultState: createDefaultState,

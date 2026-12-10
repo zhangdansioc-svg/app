@@ -868,3 +868,392 @@ button, input, select, textarea { font-family: inherit; }
 @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes pulseScale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
 @keyframes modalPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+
+
+/* === v2.0 Features & Themes === */
+.hero-stage-card.theme-dark {
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.hero-stage-card.theme-dark .pet-title-block p,
+.hero-stage-card.theme-dark .exp-meta {
+  color: #CBD5E1;
+}
+.hero-stage-card.theme-dark .speech-bubble {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+.hero-stage-card.theme-dark .exp-bar {
+  background: rgba(255, 255, 255, 0.2);
+}
+.hero-stage-card.theme-dark .btn-soft {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+.hero-stage-card.theme-dark .pet-rename-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.hero-stage-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.hero-stage-card.theme-dark .mood-pill {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #F8FAFC;
+}
+.stage-theme-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hero-stage-card.theme-dark .stage-theme-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+.pet-rename-btn {
+  border: none;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text);
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+/* 3-Column Quick Tool Bar */
+.tool-bar-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tool-card-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  transition: transform 0.12s ease;
+}
+.tool-card-btn:active { transform: scale(0.96); }
+.tool-card-ico { font-size: 23px; line-height: 1.1; }
+.tool-card-title { font-size: 12.5px; font-weight: 800; }
+.tool-card-sub { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+
+/* Family Overview Wall */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.overview-card {
+  background: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.overview-card.active {
+  border-color: var(--primary);
+  background: #FFF7ED;
+}
+.overview-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.overview-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.09);
+  object-position: center 42%;
+}
+
+/* Batch Check-in */
+.batch-member-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.batch-chip {
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.batch-chip.active {
+  border-color: var(--mint);
+  background: #ECFDF5;
+  color: #065F46;
+}
+
+/* Focus Timer */
+.focus-ring-wrap {
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  margin: 10px auto 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: conic-gradient(var(--primary) var(--deg, 360deg), #E2E8F0 0deg);
+  padding: 10px;
+}
+.focus-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.focus-pet-mini {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.focus-pet-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.09);
+  object-position: center 42%;
+}
+.focus-ring-time {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+/* Lucky Wheel */
+.wheel-wrap {
+  position: relative;
+  width: 268px;
+  height: 268px;
+  margin: 8px auto 12px;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 26px;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.25));
+}
+.wheel-canvas {
+  width: 268px;
+  height: 268px;
+  border-radius: 50%;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  transition: transform 3.4s cubic-bezier(0.12, 0.85, 0.18, 1);
+}
+
+/* Certificate & Graduates Wall */
+.cert-preview-wrap {
+  background: #FFF8E8;
+  border-radius: 18px;
+  padding: 8px;
+  border: 1px solid #FDE68A;
+  text-align: center;
+}
+.cert-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+.seg-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #E2E8F0;
+  padding: 4px;
+  border-radius: 16px;
+}
+.seg-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.seg-tab.active {
+  background: #FFFFFF;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.grad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.grad-card {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+  border: 1.5px solid #F59E0B;
+  border-radius: 18px;
+  padding: 12px 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Monthly Calendar & Achievement Badges */
+.cal-head {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.cal-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+.cal-cell.empty {
+  background: transparent;
+}
+.cal-cell.today {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+.cal-cell.hit {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.badge-item {
+  border-radius: 16px;
+  padding: 10px 6px;
+  text-align: center;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  opacity: 0.52;
+  filter: grayscale(0.9);
+  cursor: pointer;
+}
+.badge-item.unlocked {
+  opacity: 1;
+  filter: none;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%);
+  border-color: #FDBA74;
+}
+.badge-ico { font-size: 24px; line-height: 1.2; }
+.badge-name { font-size: 11.5px; font-weight: 800; margin-top: 4px; color: var(--text); }
+
+/* Stage Theme Picker */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.theme-card {
+  border-radius: 18px;
+  padding: 10px;
+  border: 2px solid var(--border);
+  background: #FFFFFF;
+  cursor: pointer;
+  text-align: left;
+}
+.theme-card.active {
+  border-color: var(--primary);
+  background: #FFF7ED;
+}
+.theme-swatch {
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+}

@@ -44,14 +44,39 @@ jobs:
       - name: Generate Android launcher icons
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#FFF8EE' --iconBackgroundColorDark '#FFF8EE' || echo "Icon generation skipped, using default icon"
 
-      - name: Build Android APK
+      - name: Build Android APK (Signed Release if secrets set, else Debug)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-          cd ..
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/JiaChongJiFen-Android.apk
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "Building fixed-signature Release APK..."
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$GITHUB_WORKSPACE/release.keystore"
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/release.keystore" \
+              -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+            cd ..
+            rm -f "$GITHUB_WORKSPACE/release.keystore"
+            if [ -f "android/app/build/outputs/apk/release/app-release.apk" ]; then
+              cp android/app/build/outputs/apk/release/app-release.apk dist/JiaChongJiFen-Android.apk
+            else
+              cp android/app/build/outputs/apk/release/app-release-unsigned.apk dist/JiaChongJiFen-Android.apk
+            fi
+          else
+            echo "Signing secrets not configured; building standard Debug APK..."
+            cd android
+            chmod +x gradlew
+            ./gradlew assembleDebug
+            cd ..
+            cp android/app/build/outputs/apk/debug/app-debug.apk dist/JiaChongJiFen-Android.apk
+          fi
           ls -lh dist/JiaChongJiFen-Android.apk
 
       - name: Upload APK artifact

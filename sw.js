@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-pet-points-v8';
+const CACHE_NAME = 'family-pet-points-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,8 +7,10 @@ const CORE_ASSETS = [
   './assets/icon.svg',
   './js/imgdb.js',
   './js/sound.js',
+  './js/haptics.js',
   './js/fx.js',
   './js/pets.js',
+  './js/features.js',
   './js/storage.js',
   './js/app.js'
 ];
