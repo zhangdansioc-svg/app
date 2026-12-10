@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-pet-points-v10';
+const CACHE_NAME = 'family-pet-points-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
