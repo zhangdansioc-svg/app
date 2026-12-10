@@ -10,6 +10,12 @@
   "theme_color": "#FF8C42",
   "icons": [
     {
+      "src": "./assets/pets/Lv2_baby_dino_plush.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "./assets/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",

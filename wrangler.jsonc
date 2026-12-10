@@ -1,0 +1,11 @@
+{
+  "name": "app",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "build": {
+    "command": "node scripts/prepare-web.mjs"
+  },
+  "assets": {
+    "directory": "./www"
+  }
+}
